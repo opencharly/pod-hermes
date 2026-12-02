@@ -20,11 +20,9 @@ Canonical files:
 
 ## Load these skills first (R0)
 
-- `/charly-hermes:hermes` — the owning skill: candy properties, the provider
+- `/charly-hermes:hermes-layer` — the owning skill: candy properties, the provider
   priority, the env/secret contract, and cross-container service discovery. Load
   before editing, building, deploying, or troubleshooting this candy.
-- `/charly-hermes:hermes-full-layer` — the metalayer composing the AI CLIs and
-  toolchains.
 - `/charly-pod:pod` — the `kind: pod` / deploy schema reference (this candy is
   composed into a box; tree-position nesting, volumes, ports).
 - `/charly-check:check` — the check/R10 framework: the `check:` step verbs and
@@ -60,7 +58,7 @@ Canonical files:
 - Python dependency changes belong in `pixi.toml` / `pixi.lock`, not in the plan.
 - The `data` volume at `/opt/data` is the persistent store; keep the service's
   `working_directory` and `HERMES_HOME` in step.
-- The `skill:` entity is the source for `/charly-hermes:hermes`; never edit the
+- The `skill:` entity is the source for `/charly-hermes:hermes-layer`; never edit the
   generated `SKILL.md` — regenerate it.
 
 ## Landing

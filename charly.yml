@@ -123,15 +123,6 @@ hermes:
                 service: hermes
                 running: true
 
-hermes-skill:
-    skill:
-        name: hermes
-        family: hermes
-        owner: hermes
-        description: |-
-            Full-featured standalone Hermes AI agent with AI CLIs, dev tools, DevOps tools, and charly.
-            MUST be invoked before building, deploying, configuring, or troubleshooting the hermes box.
-
 # ---------------------------------------------------------------------------
 # The verb/schema skills this repo's own candy owns — routing only.
 #
