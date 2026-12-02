@@ -43,10 +43,10 @@ every start (rotation-safe). To reconfigure, delete `/opt/data/config.yaml` and
 restart.
 
 ```bash
-charly box build hermes
-charly config hermes -e OLLAMA_API_KEY=your-key   # or OPENROUTER_API_KEY
-charly start hermes
-charly shell hermes -c "hermes chat"
+charly box build hermes-playwright
+charly config hermes-playwright -e OLLAMA_API_KEY=your-key   # or OPENROUTER_API_KEY
+charly start hermes-playwright
+charly shell hermes-playwright -c "hermes chat"
 ```
 
 ## Layout
@@ -62,9 +62,7 @@ charly shell hermes -c "hermes chat"
 
 ## Related
 
-- Owning skill: `/charly-hermes:hermes` — the candy properties, the provider
+- Owning skill: `/charly-hermes:hermes-layer` — the candy properties, the provider
   priority, the env/secret contract, and the cross-container service discovery.
-- `/charly-hermes:hermes-full-layer` — the metalayer composing the AI CLIs and
-  toolchains.
 - [`opencharly/charly`](https://github.com/opencharly/charly) — the charly CLI and image builder
 - [`opencharly/opencharly`](https://github.com/opencharly/opencharly) — the umbrella
