@@ -56,8 +56,7 @@ charly shell hermes-playwright -c "hermes chat"
   staging.
 - `hermes-entrypoint` — the runtime wrapper: volume init + provider auto-config.
 - `pixi.toml` / `pixi.lock` — the Python environment.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-CalVer history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
