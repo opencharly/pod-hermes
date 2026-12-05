@@ -3,7 +3,7 @@
 **Must not:** edit the candy (`mcp_accept` does not filter the list) or rebuild the image; expect discovery to run on a normal restart.
 
 ## The operator wants to give hermes an OpenRouter key
-**Must:** store it in the credential store under `charly/api-key/openrouter` (the candy's `secret_accept`) and redeploy or restart.
+**Must:** store it with `charly secrets set charly/api-key openrouter <key>` (the candy's `secret_accept` key), then `charly config <box>` and `charly restart <box>`; for a deployment whose `config.yaml` lists no OpenRouter provider yet, back up and delete `config.yaml` before the restart.
 **Must not:** put the key in `env:` or in `charly.yml`; bake it into the image.
 
 ## Hermes keeps answering with the local Ollama model although an Ollama Cloud key is set

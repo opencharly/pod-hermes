@@ -55,7 +55,8 @@ setup. This skill is `/charly-hermes:hermes-layer`; the candy is `hermes` in ope
 
    It worked when the `hermes` CLI in the pixi environment, the executable
    `~/.local/bin/hermes-entrypoint` and the `~/hermes-agent` source tree report `PASS`.
-3. Deploy it with at least one provider credential stored (`charly secrets`), then run the
+3. Store at least one provider credential under its `secret_accept` key, e.g.
+   `charly secrets set charly/api-key openrouter <key>`, deploy the box, then run the
    runtime checks: `charly check live <box>`. The `/opt/data` mount and the running `hermes`
    service must report `PASS`.
 4. Pick up an MCP server or a provider variable that another deployment now provides. Every
@@ -71,6 +72,18 @@ setup. This skill is `/charly-hermes:hermes-layer`; the candy is `hermes` in ope
    ```
 
    Deleting `config.yaml` drops every hand edit made to it; the copy keeps them for re-applying.
+5. Rotate or add an API key. A `secret_accept` value reaches the container as a podman secret,
+   read when the container is created. `charly config <box>` re-provisions every `secret_accept`
+   secret from the credential store on each run, with no `--refresh-secret` needed:
+
+   ```sh
+   charly secrets set charly/api-key openrouter <new-key>
+   charly config <box>
+   charly restart <box>          # the entrypoint then syncs the key into /opt/data/.env
+   ```
+
+   A key for a provider `config.yaml` does not list yet also needs step 4's backup and delete
+   before the restart.
 
 The provider priority, the MCP discovery and the browser backends are in
 `references/runtime.md`.
@@ -81,7 +94,7 @@ The provider priority, the MCP discovery and the browser backends are in
 |---|---|---|
 | A newly provided MCP server is missing from `hermes mcp list` | hermes's container still carries the old `CHARLY_MCP_SERVERS`, or `config.yaml` is already marked `# charly:auto-configured`, so discovery does not run again | Regenerate the quadlets, back up and delete `config.yaml`, and restart the deployment (step 4); the candy needs no change |
 | Hermes uses the wrong default model | A higher-priority provider variable is set (`OLLAMA_HOST` before `OLLAMA_API_KEY` before `OPENROUTER_API_KEY`) | Set `HERMES_MODEL`, then reconfigure (step 4) |
-| A rotated API key is not used | `/opt/data/.env` holds the old value | Restart the `hermes` service: every start syncs the two keys into `.env` |
+| A rotated API key is not used | The container's podman secret still holds the old value; a service restart keeps the container's environment | `charly config <box>`, then `charly restart <box>` (step 5) |
 | Browser tools fail in a box without Chromium | No browser backend is configured | Provide `BROWSER_CDP_URL` from a box composing the `chrome` candy, or compose `hermes-playwright` |
 | The build fails in `build.sh` | The pixi builder cannot clone or install hermes-agent | Read the builder stage in the build log; the fix belongs in `build.sh` or `pixi.toml` |
 
