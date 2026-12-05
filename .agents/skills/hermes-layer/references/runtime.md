@@ -48,7 +48,7 @@ candy provides Chromium for backend 4. Without either, the browser tools fail.
 
 ## Build pipeline
 
-1. `pixi.toml` — Python 3.13 and the hermes-agent `[all]` PyPI dependencies.
+1. `pixi.toml` — Python 3.13 (`>=3.13,<3.14`), `pip`, and an explicit `[pypi-dependencies]` set standing in for hermes-agent's `[all]` extra (the omitted extras are listed below).
 2. `build.sh`, in the pixi builder stage: `git clone --depth 1` hermes-agent, `pip install
    --no-deps .` into the pixi environment, `npm install` in the project tree and in
    `scripts/whatsapp-bridge/`, and a copy of the source tree to `$HOME/hermes-agent`.
