@@ -57,3 +57,21 @@ candy provides Chromium for backend 4. Without either, the browser tools fail.
 At start the entrypoint creates the `$HERMES_HOME` subdirectories, copies the example config
 files when absent, configures providers and MCP servers once, syncs the bundled skills, and
 execs `hermes`.
+
+## Package, aliases, services and the omitted extras
+
+- **Distro packages.** The candy declares `distro: fedora` only, with `package: [alsa-lib,
+  portaudio]` — the ALSA and PortAudio libraries the `sounddevice` voice dependency loads.
+- **Aliases.** `hermes` → `hermes`, `hermes-agent` → `hermes-agent`.
+- **Environment.** `HERMES_HOME=/opt/data` (the volume) and `TERMINAL_ENV=local`, so the agent's
+  terminal tools run in the container's own environment.
+- **Services.** Both are `enable: true`, `scope: system`, `restart: always`, so they start with
+  the container: `hermes` runs `~/.local/bin/hermes-entrypoint`; `hermes-whatsapp` runs
+  `node hermes-agent/scripts/whatsapp-bridge/bridge.js` from
+  `~/hermes-agent/scripts/whatsapp-bridge`. `charly restart <box>` recreates the container and
+  starts a stopped service.
+- **Omitted extras.** `pixi.toml` installs an explicit dependency set instead of hermes-agent's
+  `[all]` extra, and it leaves three upstream extras out: `matrix` (libolm is archived and fails
+  to build with Clang 21+), `rl` (needs the git dependencies atropos and tinker), and `yc-bench`
+  (a git dependency).
+
