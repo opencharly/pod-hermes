@@ -36,12 +36,13 @@ setup. This skill is `/charly-hermes:hermes-layer`; the candy is `hermes` in ope
 
 ## The procedure
 
-1. Compose the candy in a box's inline `candy:` list (the box shape is `/charly-image:layer`):
+1. Compose the candy in a box's `candy:` node — a `candy:` mapping carrying `base:` and an
+   inner `candy:` list of the candies it composes (the box shape is `/charly-image:layer`):
 
    ```yaml
    my-agent:
      candy:
-       base: cachyos
+       base: fedora
        candy:
          - '@github.com/opencharly/pod-hermes:<tag>'
    ```
