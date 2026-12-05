@@ -157,7 +157,7 @@ my-agent:
 - `/charly-coder:nodejs` -- Node.js runtime dependency
 - `/charly-infrastructure:supervisord` -- process manager dependency
 - `ripgrep` (opencharly/layer-ripgrep) -- fast search dependency
-- `/charly-selkies:ffmpeg` -- audio/video processing (negativo17 nonfree codecs)
+- `/charly-selkies:ffmpeg` -- audio/video processing (the full FFmpeg build with libx264/libx265; RPM Fusion free on Fedora)
 - `/charly-selkies:pipewire` -- audio support for voice features
 - `/charly-hermes:hermes-playwright` -- optional Playwright Chromium browser (standalone headless mode)
 - `/charly-selkies:chrome` -- provides `BROWSER_CDP_URL` via `env_provide` for shared browser in desktop boxes
