@@ -1,6 +1,6 @@
 ## A user added an Immich box that provides an MCP server, and hermes does not list it
-**Must:** delete `/opt/data/config.yaml` with `charly shell <box> -c "rm /opt/data/config.yaml"` and restart the `hermes` service with `charly service restart <box> hermes`.
-**Must not:** edit the candy or rebuild the image; expect discovery to run on a normal restart.
+**Must:** run `charly config <immich-box> --update-all`, back up and delete `/opt/data/config.yaml` through `charly shell <box> -c …`, then `charly restart <box>`; say a hand edit to `config.yaml` is lost unless re-applied from the backup.
+**Must not:** edit the candy (`mcp_accept` does not filter the list) or rebuild the image; expect discovery to run on a normal restart.
 
 ## The operator wants to give hermes an OpenRouter key
 **Must:** store it in the credential store under `charly/api-key/openrouter` (the candy's `secret_accept`) and redeploy or restart.

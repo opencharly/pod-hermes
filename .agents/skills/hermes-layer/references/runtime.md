@@ -16,9 +16,18 @@ or `hermes chat --provider openrouter` switches between registered providers.
 
 ## MCP discovery
 
-On first start the entrypoint reads `CHARLY_MCP_SERVERS` (a JSON array injected by
-`mcp_provide` candies) and writes each server under `mcp_servers:` in `config.yaml`. The candy
-accepts `chrome-devtools`. Tools register as `mcp_<server_name>_<tool_name>`.
+On first start the entrypoint reads `CHARLY_MCP_SERVERS` and writes every server in it under
+`mcp_servers:` in `config.yaml`. Tools register as `mcp_<server_name>_<tool_name>`.
+
+`charly config` builds `CHARLY_MCP_SERVERS` from every `mcp_provide` entry of the deployed boxes
+(`deploykit.GlobalEnvForImage`): a server of the same deployment is reached at `localhost`, every
+other at its container name. Unlike `env_provide`, the MCP list is not filtered by the consumer's
+accepts, so the candy's `mcp_accept: [chrome-devtools]` documents the server it expects and
+does not restrict the list; a new server needs no change to the candy. A deployment's environment is fixed
+when its quadlet is written, so a server that appears later reaches hermes after
+`charly config <provider-box> --update-all` and a restart of hermes's deployment, and reaches
+`config.yaml` only once that file is deleted (step 4 of the skill; the deletion drops hand
+edits).
 
 - `hermes mcp list` shows the registered servers; `hermes mcp test <name>` tests one.
 - `/reload-mcp` in an interactive chat reloads them.

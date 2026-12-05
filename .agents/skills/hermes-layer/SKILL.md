@@ -27,6 +27,7 @@ setup. This skill is `/charly-hermes:hermes-layer`; the candy is `hermes` in ope
    variable is set into `/opt/data/config.yaml` on first start and marks it with
    `# charly:auto-configured`; later starts only sync `OLLAMA_API_KEY` and `OPENROUTER_API_KEY`
    into `/opt/data/.env`. A new provider or MCP server needs the file deleted and a restart.
+   Deleting it also drops every hand edit made to it.
 3. **Python comes from `pixi.toml`, hermes-agent from `build.sh`.** `build.sh` runs in the
    pixi builder stage: it clones hermes-agent, `pip install --no-deps .` into the pixi
    environment, installs its npm dependencies in the project tree and stages the source under
@@ -57,12 +58,19 @@ setup. This skill is `/charly-hermes:hermes-layer`; the candy is `hermes` in ope
 3. Deploy it with at least one provider credential stored (`charly secrets`), then run the
    runtime checks: `charly check live <box>`. The `/opt/data` mount and the running `hermes`
    service must report `PASS`.
-4. Re-run provider and MCP configuration after adding a provider or an MCP server:
+4. Pick up an MCP server or a provider variable that another deployment now provides. Every
+   `mcp_provide` server of the deployed boxes reaches hermes in `CHARLY_MCP_SERVERS` with no
+   change to this candy: charly does not filter MCP servers by `mcp_accept`. The value reaches
+   hermes's container only when its quadlet is regenerated, and the entrypoint writes it only
+   into a fresh `config.yaml`:
 
    ```sh
-   charly shell <box> -c "rm /opt/data/config.yaml"
-   charly service restart <box> hermes
+   charly config <provider-box> --update-all      # regenerates every other deployment's quadlet
+   charly shell <box> -c "cp /opt/data/config.yaml /opt/data/config.yaml.bak && rm /opt/data/config.yaml"
+   charly restart <box>                           # recreates the container with the new environment
    ```
+
+   Deleting `config.yaml` drops every hand edit made to it; the copy keeps them for re-applying.
 
 The provider priority, the MCP discovery and the browser backends are in
 `references/runtime.md`.
@@ -71,7 +79,7 @@ The provider priority, the MCP discovery and the browser backends are in
 
 | Symptom | Cause | The ONE action |
 |---|---|---|
-| A newly provided MCP server is missing from `hermes mcp list` | `config.yaml` is already marked `# charly:auto-configured`, so discovery does not run again | Delete `/opt/data/config.yaml` and restart the `hermes` service (step 4) |
+| A newly provided MCP server is missing from `hermes mcp list` | hermes's container still carries the old `CHARLY_MCP_SERVERS`, or `config.yaml` is already marked `# charly:auto-configured`, so discovery does not run again | Regenerate the quadlets, back up and delete `config.yaml`, and restart the deployment (step 4); the candy needs no change |
 | Hermes uses the wrong default model | A higher-priority provider variable is set (`OLLAMA_HOST` before `OLLAMA_API_KEY` before `OPENROUTER_API_KEY`) | Set `HERMES_MODEL`, then reconfigure (step 4) |
 | A rotated API key is not used | `/opt/data/.env` holds the old value | Restart the `hermes` service: every start syncs the two keys into `.env` |
 | Browser tools fail in a box without Chromium | No browser backend is configured | Provide `BROWSER_CDP_URL` from a box composing the `chrome` candy, or compose `hermes-playwright` |
