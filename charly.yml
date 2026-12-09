@@ -63,9 +63,10 @@ hermes:
                 package:
                     - alsa-lib
                     - portaudio
-        volume:
-            - name: data
-              path: "/opt/data"
+        mount:
+            data:
+                path: "/opt/data"
+                lease: exclusive
         alias:
             - name: hermes
               command: hermes
