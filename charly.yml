@@ -74,15 +74,13 @@ hermes:
               command: hermes-agent
         service:
             - name: hermes
-              exec: "%(ENV_HOME)s/.local/bin/hermes-entrypoint"
+              exec: "sh -c 'cd %(ENV_HOME)s && exec %(ENV_HOME)s/.local/bin/hermes-entrypoint'"
               restart: always
-              working_directory: "%(ENV_HOME)s"
               enable: true
               scope: system
             - name: hermes-whatsapp
-              exec: "node %(ENV_HOME)s/hermes-agent/scripts/whatsapp-bridge/bridge.js"
+              exec: "sh -c 'cd %(ENV_HOME)s/hermes-agent/scripts/whatsapp-bridge && exec node %(ENV_HOME)s/hermes-agent/scripts/whatsapp-bridge/bridge.js'"
               restart: always
-              working_directory: "%(ENV_HOME)s/hermes-agent/scripts/whatsapp-bridge"
               enable: true
               scope: system
         plan:
